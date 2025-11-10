@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>X-5 INNOVATORS — Kelas X-5 MAN 1 Indramayu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Poppins:wght@600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1: #5b21b6;
+      --bg2: #0ea5a4;
+      --glass: rgba(255,255,255,0.08);
+      --glass-2: rgba(255,255,255,0.06);
+      --card: rgba(255,255,255,0.03);
+      --accent: rgba(255,255,255,0.14);
+      --radius: 18px;
+      --shadow: 0 18px 50px rgba(2,6,23,0.45);
+      --max-width: 1200px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;font-family:Inter, Poppins, system-ui,-apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(255,255,255,0.04), transparent 8%),
+                  linear-gradient(180deg,var(--bg1) 0%, rgba(91,33,182,0.9) 28%, rgba(14,165,164,0.85) 100%);
+      color:#fff; -webkit-font-smoothing:antialiased; padding:36px 24px;
+      display:flex;align-items:flex-start;justify-content:center;
+    }.wrap{width:100%;max-width:var(--max-width);}
+
+/* Header */
+header.hero{
+  display:flex;gap:28px;align-items:center;justify-content:space-between;margin-bottom:26px;
+  background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  padding:22px;border-radius:20px;border:1px solid rgba(255,255,255,0.06);box-shadow:var(--shadow);
+  backdrop-filter: blur(8px) saturate(120%);
+}
+.brand{display:flex;gap:16px;align-items:center}
+.logo{
+  width:86px;height:86px;border-radius:18px;background:linear-gradient(145deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-family:Poppins, Inter;font-size:22px;color:#fff;border:1px solid rgba(255,255,255,0.06)
+}
+.brand h1{margin:0;font-size:28px;letter-spacing:1px}
+.brand p{margin:4px 0 0;font-size:13px;opacity:0.95}
+
+.hero-actions{display:flex;gap:8px;align-items:center}
+.btn{padding:10px 14px;border-radius:12px;border:none;background:linear-gradient(90deg,rgba(255,255,255,0.08),rgba(255,255,255,0.04));font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06)}
+
+/* Layout */
+.grid{display:grid;grid-template-columns: 1fr 420px;gap:22px;align-items:start}
+
+/* Left column content */
+.card{background:var(--card);padding:18px;border-radius:16px;border:1px solid rgba(255,255,255,0.05);backdrop-filter: blur(8px);}
+.profile{padding:14px}
+.profile h2{margin:0 0 8px;font-size:20px}
+.profile p{margin:0;font-size:15px;line-height:1.45;opacity:0.95}
+
+/* Gallery */
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.gallery img{width:100%;height:110px;object-fit:cover;border-radius:10px;display:block;transition:transform .35s ease, box-shadow .35s ease}
+.gallery img:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 10px 30px rgba(2,6,23,0.5)}
+
+/* Right column (messages & quick info) */
+.aside{position:sticky;top:36px}
+.stat{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.stat .num{font-weight:800;font-size:22px}
+.stat .label{font-size:13px;opacity:0.9}
+
+/* Anon message area - prominent */
+.anon{
+  margin-top:18px;padding:14px;border-radius:14px;border:1px solid rgba(255,255,255,0.06);background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+}
+.anon label{display:block;font-weight:700;margin-bottom:8px}
+.input, textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,0.06);background:rgba(255,255,255,0.02);color:#fff;outline:none;font-size:14px}
+.input::placeholder, textarea::placeholder{color:rgba(255,255,255,0.5)}
+.send-row{display:flex;gap:10px;margin-top:12px}
+.send-row .btn{flex:1}
+
+.messages-list{margin-top:14px;max-height:320px;overflow:auto;padding-right:8px}
+.message-item{padding:12px;border-radius:12px;margin-bottom:10px;background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.008));border:1px solid rgba(255,255,255,0.04);}
+.message-item .who{font-size:13px;font-weight:700;opacity:0.95;margin-bottom:6px}
+.message-item .text{font-size:14px;line-height:1.4}
+
+/* Bottom navigation (floating) */
+.bottom-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;background:linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.015));padding:10px;border-radius:14px;border:1px solid rgba(255,255,255,0.06);display:flex;gap:8px;box-shadow:0 14px 40px rgba(2,6,23,0.45)}
+.nav-item{padding:10px 12px;border-radius:10px;cursor:pointer;font-weight:700}
+.nav-item.active{background:linear-gradient(90deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02))}
+
+/* Animations */
+.fade-up{opacity:0;transform:translateY(16px);animation:fadeUp .7s ease forwards}
+.delay-1{animation-delay:.12s}
+.delay-2{animation-delay:.24s}
+.delay-3{animation-delay:.36s}
+@keyframes fadeUp{to{opacity:1;transform:none}}
+
+/* Hero decorative circles */
+.decor{position:absolute;pointer-events:none;border-radius:50%;filter:blur(60px);opacity:0.22}
+.dec-a{width:380px;height:380px;left:-80px;top:-40px;background:radial-gradient(circle at 20% 20%, #ffffff22, transparent)}
+.dec-b{width:240px;height:240px;right:-40px;top:10px;background:radial-gradient(circle at 40% 40%, #ffffff11, transparent)}
+
+/* Responsive */
+@media (max-width:1024px){
+  .grid{grid-template-columns:1fr}
+  .aside{position:relative;top:0}
+}
+@media (max-width:520px){
+  header.hero{flex-direction:column;align-items:flex-start}
+  .logo{width:72px;height:72px}
+  .gallery{grid-template-columns:repeat(2,1fr)}
+  .gallery img{height:90px}
+  .bottom-nav{left:16px;transform:none;right:16px;width:auto}
+}
+
+/* Utility */
+.muted{opacity:0.85;font-size:13px}
+
+  </style>
+</head>
+<body>
+  <div class="decor dec-a"></div>
+  <div class="decor dec-b"></div>  <div class="wrap"><header class="hero fade-up delay-1" role="banner">
+  <div class="brand">
+    <div class="logo">X5</div>
+    <div>
+      <h1>X-5 INNOVATORS</h1>
+      <p>Kelas yang penuh inovasi dan semangat ceria</p>
+    </div>
+  </div>
+
+  <div class="hero-actions">
+    <button class="btn" id="btn-scroll-gal">Lihat Galeri</button>
+    <button class="btn ghost" id="btn-scroll-msg">Kirim Pesan</button>
+  </div>
+</header>
+
+<div class="grid">
+  <main>
+    <section class="card profile fade-up delay-2" id="profile">
+      <h2>Tentang X-5 Innovators</h2>
+      <p>
+        Xinovator5 merupakan suatu julukan untuk kelas X-5 di MAN 1 Indramayu, julukan ini berasal dari para siswa/siswinya yang merupakan bibit-bibit seorang inovator di masa depan kelak. Selain dari pada itu kelas ini dikenal dengan wali kelasnya yang sangat hebat dalam membimbing.
+      </p>
+      <div style="margin-top:12px" class="muted">Lokasi: MAN 1 Indramayu · Angkatan: X · Fokus: Inovasi & Kreativitas</div>
+    </section>
+
+    <section class="card fade-up delay-3" id="gallery-section" style="margin-top:18px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <h3 style="margin:0">Galeri Kelas</h3>
+        <div>
+          
+      </div>
+
+      <div class="gallery" id="gallery">
+      
+        <img src="https://photos.app.goo.gl/ezfkHcm5yVUxjvfK6"alt="contoh 1">
+        <img src="https://picsum.photos/seed/x5b/800/600" alt="contoh 2">
+        <img src="https://picsum.photos/seed/x5c/800/600" alt="contoh 3">
+      </div>
+
+      <p class="muted" style="margin-top:10px">*galeri x-5 disini yh jgn acak acak, gwe mls koding lg*.</p>
+    </section>
+
+    <section class="card anon fade-up" id="anon-section" style="margin-top:18px">
+      <h3 style="margin-top:0">Kirim Pesan Anonim ke X-5</h3>
+      <label for="alias">Nama (opsional)</label>
+      <input id="alias" class="input" placeholder="Nama (boleh dikosongkan)">
+      <label for="msg" style="margin-top:12px">Pesanmu</label>
+      <textarea id="msg" rows="4" placeholder="Ketik pesanmu di sini..."></textarea>
+      <div class="send-row">
+        <button class="btn" id="send">Kirim Pesan</button>
+        <button class="btn ghost" id="clear-msg">Bersihkan</button>
+      </div>
+
+      <div class="messages-list" id="messages">
+        <!-- pesan akan muncul di sini -->
+      </div>
+    </section>
+
+  </main>
+
+  <aside class="aside">
+    <div class="card fade-up delay-2" style="margin-bottom:12px;padding:16px">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="width:64px;height:64px;border-radius:12px;background:linear-gradient(90deg,#ffffff11,#ffffff06);display:flex;align-items:center;justify-content:center;font-weight:700">👩‍🏫</div>
+        <div>
+          <div style="font-weight:800">Wali Kelas</div>
+          <div class="muted">Ibu Dwi Idhar S.Pd</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card fade-up delay-3" style="padding:14px">
+      <div class="stat">
+        <div class="num" id="count-msg">0</div>
+        <div class="label">Pesan Terkirim</div>
+      </div>
+      <div class="stat">
+        <div class="num" id="count-pics">3</div>
+        <div class="label">Foto di Galeri</div>
+      </div>
+    </div>
+
+    <div class="card fade-up" style="margin-top:12px;padding:12px;text-align:center">
+      <div style="font-weight:800">X-5 Innovators</div>
+      <div class="muted" style="margin-top:6px">Semangat berkarya, berinovasi, dan berbagi.</div>
+    </div>
+  </aside>
+</div>
+
+<!-- floating bottom nav -->
+<div class="bottom-nav">
+  <div class="nav-item active" data-target="profile">Beranda</div>
+  <div class="nav-item" data-target="gallery-section">Galeri</div>
+  <div class="nav-item" data-target="anon-section">Pesan</div>
+</div>
+
+  </div>  <script>
+    // Utilities
+    const qs = s => document.querySelector(s);
+    const qsa = s => document.querySelectorAll(s);
+
+    // Smooth scroll buttons
+    document.getElementById('btn-scroll-gal').addEventListener('click', ()=>document.getElementById('gallery-section').scrollIntoView({behavior:'smooth',block:'center'}));
+    document.getElementById('btn-scroll-msg').addEventListener('click', ()=>document.getElementById('anon-section').scrollIntoView({behavior:'smooth',block:'center'}));
+
+    // Nav items
+    qsa('.nav-item').forEach(it => it.addEventListener('click', ()=>{
+      qsa('.nav-item').forEach(x=>x.classList.remove('active'));
+      it.classList.add('active');
+      const target = document.getElementById(it.dataset.target);
+      if(target) target.scrollIntoView({behavior:'smooth',block:'center'});
+    }));
+
+    // Gallery local storage + preview
+    const galleryEl = qs('#gallery');
+    const galleryUpload = qs('#gallery-upload');
+
+    function loadGallery(){
+      const pics = JSON.parse(localStorage.getItem('x5_pics') || 'null');
+      if(!pics) return; // keep sample images
+      galleryEl.innerHTML = '';
+      pics.forEach(src => {
+        const img = document.createElement('img'); img.src = src; img.alt='galeri';
+        galleryEl.appendChild(img);
+      });
+      qs('#count-pics').textContent = pics.length;
+    }
+
+    galleryUpload.addEventListener('change', (e)=>{
+      const files = Array.from(e.target.files || []);
+      if(files.length === 0) return;
+      Promise.all(files.map(f=>fileToDataURL(f))).then(dataUrls => {
+        // merge with existing
+        const existing = JSON.parse(localStorage.getItem('x5_pics') || 'null') || [];
+        const merged = existing.concat(dataUrls).slice(-30); // limit 30
+        localStorage.setItem('x5_pics', JSON.stringify(merged));
+        loadGallery();
+      });
+    });
+
+    function fileToDataURL(file){
+      return new Promise(res=>{
+        const r = new FileReader(); r.onload = ()=>res(r.result); r.readAsDataURL(file);
+      });
+    }
+
+    // Anon messages localStorage
+    const sendBtn = qs('#send');
+    const clearBtn = qs('#clear-msg');
+    const alias = qs('#alias');
+    const msg = qs('#msg');
+    const messagesWrap = qs('#messages');
+
+    function escapeHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+    function renderMessages(){
+      const arr = JSON.parse(localStorage.getItem('x5_msgs') || '[]');
+      messagesWrap.innerHTML = arr.map(m=>{
+        return `<div class=\"message-item\"><div class=\"who\">${escapeHtml(m.name||'Anonim')}</div><div class=\"text\">${escapeHtml(m.text)}</div></div>`
+      }).join('');
+      qs('#count-msg').textContent = arr.length;
+    }
+
+    sendBtn.addEventListener('click', ()=>{
+      const text = msg.value.trim(); if(!text) return alert('Tolong isi pesanmu.');
+      const n = alias.value.trim();
+      const arr = JSON.parse(localStorage.getItem('x5_msgs') || '[]');
+      arr.unshift({name:n, text, ts: Date.now()});
+      localStorage.setItem('x5_msgs', JSON.stringify(arr.slice(0,200)));
+      alias.value=''; msg.value=''; renderMessages();
+      // micro-animation
+      sendBtn.animate([{transform:'translateY(0)'},{transform:'translateY(-6px)'},{transform:'translateY(0)'}],{duration:380,easing:'cubic-bezier(.22,1,.36,1)'});
+    });
+    clearBtn.addEventListener('click', ()=>{alias.value=''; msg.value='';});
+
+    // initial load
+    window.addEventListener('load', ()=>{
+      // small staged reveals
+      qsa('.fade-up').forEach((el, i)=>{ el.style.animationDelay = (i*0.08)+'s'; el.classList.add('fade-up'); });
+      // load gallery counter
+      const pics = JSON.parse(localStorage.getItem('x5_pics') || 'null');
+      if(pics && pics.length) loadGallery(); else qs('#count-pics').textContent = galleryEl.querySelectorAll('img').length;
+      renderMessages();
+    });
+
+    // keyboard shortcut: press G to go to gallery, M to messages
+    window.addEventListener('keydown', e=>{
+      if(e.key.toLowerCase()==='g') document.getElementById('gallery-section').scrollIntoView({behavior:'smooth',block:'center'});
+      if(e.key.toLowerCase()==='m') document.getElementById('anon-section').scrollIntoView({behavior:'smooth',block:'center'});
+    });
+
+    // small parallax effect for decorative elements
+    const decA = document.querySelector('.dec-a');
+    window.addEventListener('mousemove', e=>{
+      const x = (e.clientX / window.innerWidth - 0.5) * 20;
+      const y = (e.clientY / window.innerHeight - 0.5) * 20;
+      decA.style.transform = `translate(${x}px, ${y}px)`;
+    });
+
+  </script></body>
+</html>
